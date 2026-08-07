@@ -63,7 +63,13 @@ def transcribe_whisper_mlx(audio_path: str, model: str = "medium", language: str
     """Whisper 转写（mlx-whisper，macOS Metal 加速）。"""
     import mlx_whisper
 
-    hf_repo = f"mlx-community/whisper-{model}"
+    # MLX Community uses a `-mlx` suffix for the standard Whisper sizes,
+    # while newer repos such as large-v3-turbo already expose the unsuffixed
+    # name. Resolve the public Hub repo explicitly so `small` / `medium` do not
+    # fail with a misleading 401/RepositoryNotFound error.
+    standard_sizes = {"tiny", "base", "small", "medium", "large", "large-v1", "large-v2", "large-v3"}
+    repo_model = f"{model}-mlx" if model in standard_sizes else model
+    hf_repo = f"mlx-community/whisper-{repo_model}"
     print(f"Engine: mlx-whisper (Metal)", flush=True)
     print(f"Model: {hf_repo}", flush=True)
     print(f"Language: {language}", flush=True)

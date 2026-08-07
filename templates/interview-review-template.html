@@ -37,9 +37,14 @@
   .checklist li { padding: 6px 0; border-bottom: 1px dashed var(--border); }
   .checklist li::before { content: "☐ "; color: var(--muted); font-size: 1.2em; }
 
-  /* 更优解 */
-  .better-answer { background: #eff6ff; border-left: 3px solid var(--accent); padding: 12px 16px; margin: 12px 0; border-radius: 0 6px 6px 0; }
-  .better-answer .label { color: var(--accent); }
+  /* 表后高亮诊断与训练区 */
+  .thinking-note { background: #fff7ed; border-left: 4px solid #f59e0b; padding: 12px 16px; margin: 0 0 16px; border-radius: 0 6px 6px 0; }
+  .thinking-note .label { color: #9a5b12; }
+  .writing-space { min-height: 68px; border-bottom: 1px dashed var(--border); margin: 8px 0 14px; }
+  .asr-table th:nth-child(1), .asr-table th:nth-child(2) { width: 22%; }
+  .asr-table th:nth-child(3) { width: 24%; }
+  .asr-table th:nth-child(4) { width: 32%; }
+  .asr-table th { background: #f1f2f3; color: var(--text); }
 
   /* 分隔线 */
   .divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
@@ -78,16 +83,16 @@
       <source src="segments/Q01.mp3" type="audio/mpeg">
     </audio>
   </div>
-  <p class="label">面试官提问</p>
-  <p class="content">{提问内容}</p>
-  <p class="label">我的回答</p>
-  <p class="content">{回答内容}</p>
-  <p class="label">评估</p>
+  <p class="label">录音问答对照（ASR）</p>
   <p class="content"><span class="rating">{评分星级}</span></p>
   <p class="content">{评估内容}</p>
-  <div class="better-answer">
-    <p class="label">更优解建议</p>
-    <p class="content">{更优解内容}</p>
+  <table class="asr-table">
+    <tr><th>面试官原始问题 ASR</th><th>我现场回答 ASR</th><th>为什么这么问（面试官意图）</th><th>AI 推荐回答</th></tr>
+    <tr><td>{提问内容}</td><td>{现场回答内容}</td><td>{面试官意图}</td><td>{AI 推荐回答}</td></tr>
+  </table>
+  <div class="thinking-note">
+    <p class="label">我的思考</p>
+    <div class="writing-space"></div>
   </div>
 </div>
 
