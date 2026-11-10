@@ -29,9 +29,6 @@
   .audio-player { margin: 12px 0; }
   audio { width: 100%; max-width: 400px; border-radius: 6px; }
 
-  /* 评分 */
-  .rating { color: #f59e0b; font-size: 1.1em; letter-spacing: 2px; }
-
   /* Checklist */
   .checklist { list-style: none; padding-left: 0; }
   .checklist li { padding: 6px 0; border-bottom: 1px dashed var(--border); }
@@ -39,11 +36,11 @@
 
   /* 表后高亮诊断与训练区 */
   .thinking-note { background: #fff7ed; border-left: 4px solid #f59e0b; padding: 12px 16px; margin: 0 0 16px; border-radius: 0 6px 6px 0; }
-  .thinking-note .label { color: #9a5b12; }
-  .writing-space { min-height: 68px; border-bottom: 1px dashed var(--border); margin: 8px 0 14px; }
-  .asr-table th:nth-child(1), .asr-table th:nth-child(2) { width: 22%; }
-  .asr-table th:nth-child(3) { width: 24%; }
-  .asr-table th:nth-child(4) { width: 32%; }
+  .thinking-note .label { color: #9a5b12; margin-bottom: 0; }
+  /* Each ASR table supplies explicit column widths and their sum as table width. */
+  .asr-table { table-layout: fixed; min-width: 100%; }
+  .asr-table-wrap { overflow-x: auto; }
+  .asr-table th, .asr-table td { overflow-wrap: anywhere; vertical-align: top; }
   .asr-table th { background: #f1f2f3; color: var(--text); }
 
   /* 分隔线 */
@@ -55,25 +52,13 @@
 
 <h1>{公司名} {岗位名} 面试复盘</h1>
 
-<!-- 一、面试基本信息 -->
+<!-- 仅作为结构参考；最终交付为飞书文档，不生成本地网页。 -->
 <h2>一、面试基本信息</h2>
-<table>
-  <tr><th>公司</th><td>{公司名}</td></tr>
-  <tr><th>岗位</th><td>{岗位名}</td></tr>
-  <tr><th>面试轮次</th><td>{轮次}</td></tr>
-  <tr><th>面试日期</th><td>{日期}</td></tr>
-  <tr><th>面试时长</th><td>{时长}</td></tr>
-  <tr><th>面试官角色</th><td>{角色}</td></tr>
-</table>
-
-<!-- 二、公司 & 岗位画像 -->
-<h2>二、公司 & 岗位画像</h2>
-<p><strong>公司背景</strong>：{公司背景}</p>
-<p><strong>岗位核心</strong>：{岗位核心要求}</p>
-<p><strong>JD 匹配要求</strong>：{匹配要求}</p>
-
-<!-- 三、面试问答逐题复盘 -->
-<h2>三、面试问答逐题复盘</h2>
+<div class="thinking-note"><p>🎧 我用千问录音纪要给你分享了「{录音标题}」，点击链接即可获取。</p><p>链接：<a href="{录音分享链接}">{录音分享链接}</a></p><p>密码：{提取码}</p></div>
+<h3>岗位 JD（结构化转写）</h3>
+<table><tr><th>公司</th><td>{截图可见公司}</td></tr><tr><th>岗位</th><td>{截图可见岗位}</td></tr><tr><th>地点 / 薪资</th><td>{截图可见字段}</td></tr><tr><th>经验 / 学历</th><td>{截图可见字段}</td></tr></table>
+<blockquote><p>按原截图完整转写，可编辑</p><p>{完整 JD 原文}</p></blockquote>
+<h2>二、逐题复盘</h2>
 
 <!-- Q01 模板（按实际题数复制） -->
 <div class="qa-card">
@@ -84,44 +69,22 @@
     </audio>
   </div>
   <p class="label">录音问答对照（ASR）</p>
-  <p class="content"><span class="rating">{评分星级}</span></p>
-  <p class="content">{评估内容}</p>
+  <!-- 总宽默认 820，按每轮内容与行高自动设置 colgroup；此处 30/70 仅为示例，反问按实际角色分配。 -->
   <table class="asr-table">
-    <tr><th>面试官原始问题 ASR</th><th>我现场回答 ASR</th><th>为什么这么问（面试官意图）</th><th>AI 推荐回答</th></tr>
-    <tr><td>{提问内容}</td><td>{现场回答内容}</td><td>{面试官意图}</td><td>{AI 推荐回答}</td></tr>
+    <colgroup><col width="246"/><col width="574"/></colgroup>
+    <tr><th>面试官 ASR</th><th>我的 ASR</th></tr>
+    <tr><td>{提问内容}<br/>意图：{简短面试官意图}</td><td>{现场回答内容}</td></tr>
   </table>
   <div class="thinking-note">
-    <p class="label">我的思考</p>
-    <div class="writing-space"></div>
+    <p class="label">我的思考：<span class="thinking-text" contenteditable="true"></span></p>
+  </div>
+  <div class="thinking-note teacher-note">
+    <p class="label">老师批注</p>
   </div>
 </div>
 
 <!-- Q02...Q09 按实际题数继续 -->
 
-<hr class="divider">
-
-<!-- 四、面试官评价总结 -->
-<h2>四、面试官评价总结</h2>
-<p><strong>面试官整体态度</strong>：{态度描述}</p>
-<p><strong>整体表现评分</strong>：<span class="rating">{评分}</span></p>
-<p class="label">核心优势</p>
-<ul>
-  <li>{优势 1}</li>
-  <li>{优势 2}</li>
-</ul>
-<p class="label">需要提升</p>
-<ul>
-  <li>{不足 1}</li>
-  <li>{不足 2}</li>
-</ul>
-
-<!-- 五、备战 Checklist -->
-<h2>五、备战 Checklist</h2>
-<ul class="checklist">
-  <li>{Checklist 项 1}</li>
-  <li>{Checklist 项 2}</li>
-  <li>{Checklist 项 3}</li>
-</ul>
 
 </div>
 </body>
